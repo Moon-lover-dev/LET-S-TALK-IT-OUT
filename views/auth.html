@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Talk It Out ! | Authentification</title>
+    <link rel="stylesheet" href="/public/style.css">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ltio-theme');
+                document.documentElement.setAttribute('data-theme', t || 'light');
+            } catch(e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+</script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container" id="logoContainer">
+            <img id="logoImg" src="/public/logo.png" alt="Logo" class="logo-img" style="display: block;">
+            <h1 id="logoTitle" class="logo-title" style="display: none;">☕ Let's Talk It Out !</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/" data-i18n="home">Accueil</a>
+            <a href="/about">À propos</a>
+        </div>
+        <div class="auth-buttons">
+            <button id="themeToggle" class="theme-toggle" aria-label="Theme">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+                <span class="icon-cafe">☕</span>
+            </button>
+        </div>
+    </nav>
+ 
+    <div class="flip-container">
+        <div class="flip-card" id="flipCard">
+            <div class="flip-card-front">
+                <div class="auth-card">
+                    <h2>🔐 Connexion</h2>
+                    <div id="loginError" class="error-message"></div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label>📧 Email</label>
+                            <input type="email" id="loginEmail" required placeholder="exemple@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>🔒 Mot de passe</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="loginPassword" required placeholder="••••••••">
+                                <button type="button" class="toggle-password" data-target="loginPassword">👁️</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Se connecter</button>
+                    </form>
+                    <p class="flip-link">
+                        Pas encore de compte ?
+                        <button type="button" class="flip-trigger" data-flip="register">Créer un compte →</button>
+                    </p>
+                </div>
+            </div>
+ 
+            <div class="flip-card-back">
+                <div class="auth-card">
+                    <h2>📝 Inscription</h2>
+                    <div id="registerError" class="error-message"></div>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label>👤 Pseudo</label>
+                            <input type="text" id="registerUsername" required placeholder="Ton pseudo" minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label>📧 Email</label>
+                            <input type="email" id="registerEmail" required placeholder="exemple@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>🔒 Mot de passe</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="registerPassword" required placeholder="••••••••" minlength="6">
+                                <button type="button" class="toggle-password" data-target="registerPassword">👁️</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">S'inscrire</button>
+                    </form>
+                    <p class="flip-link">
+                        Déjà inscrit ?
+                        <button type="button" class="flip-trigger" data-flip="login">← Se connecter</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <footer class="footer">
+        <p>© 2026 Let's Talk It Out ! - Échangez, partagez, connectez-vous ☕</p>
+    </footer>
+ 
+    <script src="/public/translations.js"></script>
+    <script src="/public/script.js"></script>
+</body>
+</html>

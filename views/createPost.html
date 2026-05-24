@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un post | Let's Talk It Out !</title>
+    <link rel="stylesheet" href="/public/style.css">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ltio-theme');
+                document.documentElement.setAttribute('data-theme', t || 'light');
+            } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container" id="logoContainer">
+            <img id="logoImg" src="/public/logo.png" alt="Logo" class="logo-img" style="display: block;">
+            <h1 id="logoTitle" class="logo-title" style="display: none;">☕ Let's Talk It Out !</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/" data-i18n="home">Accueil</a>
+            <a href="/about" data-i18n="about">À propos</a>
+            <a href="/help" data-i18n="help">Aide</a>
+        </div>
+        <div class="auth-buttons">
+            <button id="themeToggle" class="theme-toggle" aria-label="Theme">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+                <span class="icon-cafe">☕</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 800px; margin: 0 auto; display:block;">
+        <main class="main-content">
+            <h1>✍️ <span data-i18n="create_post">Créer un post</span></h1>
+            <div class="post-card">
+                <form id="createPostForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label data-i18n="title">Titre</label>
+                        <input type="text" id="postTitle" placeholder="..." maxlength="200" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="content">Contenu</label>
+                        <textarea id="postContent" class="form-input" placeholder="..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>🏷️ <span data-i18n="categories">Catégories</span></label>
+                        <div id="categoriesCheckboxes" class="categories-checkboxes-wrap"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>📎 Médias (images / vidéos - max 5)</label>
+                        <input type="file" id="postMedia" name="media" accept="image/*,video/*" multiple>
+                        <div id="mediaPreview" style="margin-top:0.5rem;"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem;">
+                        🚀 <span data-i18n="publish">Publier</span>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer"><p>© 2026 Let's Talk It Out ! ☕</p></footer>
+    <script src="/public/translations.js"></script>
+    <script src="/public/script.js"></script>
+</body>
+</html>

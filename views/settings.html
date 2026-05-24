@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres | Let's Talk It Out !</title>
+    <link rel="stylesheet" href="/public/style.css">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ltio-theme');
+                document.documentElement.setAttribute('data-theme', t || 'light');
+            } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container" id="logoContainer">
+            <img id="logoImg" src="/public/logo.png" alt="Logo" class="logo-img" style="display: block;">
+            <h1 id="logoTitle" class="logo-title" style="display: none;">☕ Let's Talk It Out !</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/" data-i18n="home">Accueil</a>
+            <a href="/about" data-i18n="about">À propos</a>
+            <a href="/help" data-i18n="help">Aide</a>
+        </div>
+        <div class="auth-buttons">
+            <button id="themeToggle" class="theme-toggle">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+                <span class="icon-cafe">☕</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 700px; margin: 0 auto;">
+        <main class="main-content">
+            <h1>⚙️ <span data-i18n="settings">Paramètres</span></h1>
+
+            <div class="post-card">
+                <h2>🖼️ <span data-i18n="change_avatar">Photo de profil</span></h2>
+                <div id="avatar-preview" style="margin: 1rem 0;"></div>
+                <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+                <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:center;">
+                    <button type="button" id="chooseFileBtn" class="btn btn-outline">📁 <span data-i18n="choose_file">Choisir une image</span></button>
+                    <span id="fileName" style="color: var(--text-light); font-size:0.9rem;"></span>
+                    <button id="uploadAvatarBtn" class="btn btn-primary">⬆️ <span data-i18n="upload">Uploader</span></button>
+                </div>
+            </div>
+
+            <div class="post-card">
+                <h2>🌐 <span data-i18n="language">Langue</span></h2>
+                <div style="display:flex; gap:1rem; margin-top:1rem;">
+                    <button class="btn btn-outline lang-btn" data-lang="fr">🇫🇷 Français</button>
+                    <button class="btn btn-outline lang-btn" data-lang="en">🇬🇧 English</button>
+                </div>
+            </div>
+
+            <div class="post-card">
+                <h2>👤 <span data-i18n="change_username">Changer le pseudo</span></h2>
+                <form id="usernameForm">
+                    <div class="form-group">
+                        <input type="text" id="newUsername" data-i18n-placeholder="new_username_ph" placeholder="Nouveau pseudo" minlength="3" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-i18n="save">Enregistrer</button>
+                </form>
+            </div>
+
+            <div class="post-card">
+                <h2>📧 <span data-i18n="change_email">Changer l'email</span></h2>
+                <form id="emailForm">
+                    <div class="form-group">
+                        <input type="email" id="newEmail" data-i18n-placeholder="new_email_ph" placeholder="Nouvel email" required>
+                    </div>
+                    <div class="form-group">
+                        <div class="password-wrapper">
+                            <input type="password" id="emailPassword" data-i18n-placeholder="current_password_ph" placeholder="Mot de passe actuel" required>
+                            <button type="button" class="toggle-password" data-target="emailPassword">👁️</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-i18n="save">Enregistrer</button>
+                </form>
+            </div>
+
+            <div class="post-card">
+                <h2>🔒 <span data-i18n="change_password">Changer le mot de passe</span></h2>
+                <form id="passwordForm">
+                    <div class="form-group">
+                        <div class="password-wrapper">
+                            <input type="password" id="oldPassword" data-i18n-placeholder="old_password_ph" placeholder="Ancien mot de passe" required>
+                            <button type="button" class="toggle-password" data-target="oldPassword">👁️</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="password-wrapper">
+                            <input type="password" id="newPassword" data-i18n-placeholder="new_password_ph" placeholder="Nouveau mot de passe" minlength="6" required>
+                            <button type="button" class="toggle-password" data-target="newPassword">👁️</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-i18n="save">Enregistrer</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer"><p>© 2026 Let's Talk It Out ! ☕</p></footer>
+    <script src="/public/translations.js"></script>
+    <script src="/public/script.js"></script>
+</body>
+</html>

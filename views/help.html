@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aide | Let's Talk It Out !</title>
+    <link rel="stylesheet" href="/public/style.css">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ltio-theme');
+                document.documentElement.setAttribute('data-theme', t || 'light');
+            } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container" id="logoContainer">
+            <img id="logoImg" src="/public/logo.png" alt="Logo" class="logo-img" style="display: block;">
+            <h1 id="logoTitle" class="logo-title" style="display: none;">☕ Let's Talk It Out !</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/" data-i18n="home">Accueil</a>
+            <a href="/about" data-i18n="about">À propos</a>
+            <a href="/help" data-i18n="help">Aide</a>
+        </div>
+        <div class="auth-buttons">
+            <button id="themeToggle" class="theme-toggle" aria-label="Theme">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+                <span class="icon-cafe">☕</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 900px; margin: 0 auto; display:block;">
+        <main class="main-content">
+            <h1>🆘 <span data-i18n="help_center">Centre d'aide</span></h1>
+            <p style="color:var(--text-secondary);margin-bottom:2rem;" data-i18n="help_intro">Bienvenue ! Voici des réponses aux questions fréquentes.</p>
+
+            <div class="post-card">
+                <h3 style="color:var(--brown);" data-i18n="faq_q1">📝 Comment créer un post ?</h3>
+                <p data-i18n="faq_a1">Connecte-toi, puis clique sur "➕ Créer un post" dans la sidebar. Ajoute un titre, du contenu, des images/vidéos, et choisis une ou plusieurs catégories.</p>
+            </div>
+            <div class="post-card">
+                <h3 style="color:var(--brown);" data-i18n="faq_q2">❤️ Comment liker un post ?</h3>
+                <p data-i18n="faq_a2">Clique sur le bouton ❤️ sous le post. Recliquer annule le like. Tu peux aussi mettre 💔.</p>
+            </div>
+            <div class="post-card">
+                <h3 style="color:var(--brown);" data-i18n="faq_q3">💬 Comment répondre à un commentaire ?</h3>
+                <p data-i18n="faq_a3">Sur la page d'un post, clique sur "↩️ Répondre" sous le commentaire. Tu peux créer des discussions imbriquées à l'infini.</p>
+            </div>
+            <div class="post-card">
+                <h3 style="color:var(--brown);" data-i18n="faq_q4">🌐 Comment changer la langue ?</h3>
+                <p data-i18n="faq_a4">Va dans tes paramètres (clique sur ton avatar puis "Paramètres") et choisis entre Français et English.</p>
+            </div>
+            <div class="post-card">
+                <h3 style="color:var(--brown);" data-i18n="faq_q5">🎨 Comment changer le thème ?</h3>
+                <p data-i18n="faq_a5">Clique sur l'icône ☀️ / ☕ / 🌙 en haut à droite. 3 modes : clair, café confort, sombre.</p>
+            </div>
+            <div class="post-card">
+                <h3 style="color:var(--brown);" data-i18n="faq_q6">🖼️ Comment changer ma photo de profil ?</h3>
+                <p data-i18n="faq_a6">Va dans Paramètres → "Photo de profil" → choisis une image → "Uploader".</p>
+            </div>
+            <div class="post-card" style="text-align:center;">
+                <h3 style="color:var(--brown);" data-i18n="faq_contact">📧 Besoin d'aide ?</h3>
+                <p>support@letstalkitout.com</p>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer"><p>© 2026 Let's Talk It Out ! ☕</p></footer>
+    <script src="/public/translations.js"></script>
+    <script src="/public/script.js"></script>
+</body>
+</html>

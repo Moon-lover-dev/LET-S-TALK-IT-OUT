@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post | Let's Talk It Out !</title>
+    <link rel="stylesheet" href="/public/style.css">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ltio-theme');
+                document.documentElement.setAttribute('data-theme', t || 'light');
+            } catch(e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+</script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container" id="logoContainer">
+            <img id="logoImg" src="/public/logo.png" alt="Logo" class="logo-img" style="display: block;">
+            <h1 id="logoTitle" class="logo-title" style="display: none;">☕ Let's Talk It Out !</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/" data-i18n="home">Accueil</a>
+            <a href="/about">À propos</a>
+        </div>
+        <div class="auth-buttons">
+            <button id="themeToggle" class="theme-toggle" aria-label="Theme">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+                <span class="icon-cafe">☕</span>
+            </button>
+            <a href="/auth?mode=login" class="btn btn-outline">Connexion</a>
+            <a href="/auth?mode=register" class="btn btn-primary">Inscription</a>
+        </div>
+    </nav>
+ 
+    <div class="container">
+        <main class="main-content" style="max-width: 900px; margin: 0 auto;">
+            <a href="/" style="color: var(--brown); text-decoration: none; margin-bottom: 1rem; display: inline-block;">← Retour</a>
+            <div id="post-detail"></div>
+        </main>
+    </div>
+ 
+    <footer class="footer">
+        <p>© 2026 Let's Talk It Out ! - Échangez, partagez, connectez-vous ☕</p>
+    </footer>
+ 
+    <script src="/public/translations.js"></script>
+    <script src="/public/script.js"></script></body>
+</html>

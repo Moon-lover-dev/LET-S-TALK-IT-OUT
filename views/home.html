@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Talk It Out ! | Accueil</title>
+    <link rel="stylesheet" href="/public/style.css">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ltio-theme');
+                document.documentElement.setAttribute('data-theme', t || 'light');
+            } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container" id="logoContainer">
+            <img id="logoImg" src="/public/logo.png" alt="Logo" class="logo-img" style="display: block;">
+            <h1 id="logoTitle" class="logo-title" style="display: none;">☕ Let's Talk It Out !</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/" data-i18n="home">Accueil</a>
+            <a href="/about" data-i18n="about">À propos</a>
+            <a href="/help" data-i18n="help">Aide</a>
+        </div>
+        <div class="auth-buttons">
+            <button id="themeToggle" class="theme-toggle" aria-label="Theme">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+                <span class="icon-cafe">☕</span>
+            </button>
+            <a href="/auth?mode=login" class="btn btn-outline" data-i18n="login">Connexion</a>
+            <a href="/auth?mode=register" class="btn btn-primary" data-i18n="register">Inscription</a>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title"><span data-i18n="hero_welcome">Bienvenue chez</span> <span class="hero-accent">Let's Talk It Out !</span></h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">Une communauté chaleureuse pour échanger, partager et grandir autour d'une bonne tasse de café ☕</p>
+            <div class="hero-cta">
+                <a href="/auth?mode=register" class="btn btn-primary hero-btn" data-i18n="hero_join">🚀 Rejoindre la communauté</a>
+                <a href="#posts-anchor" class="btn btn-outline hero-btn" data-i18n="hero_discover">👀 Découvrir les posts</a>
+            </div>
+        </div>
+        <div class="hero-illustration">
+            <img src="/public/uploads/hero.png" alt="Communauté autour d'un café" class="hero-img">
+        </div>
+    </section>
+
+    <div class="container" id="posts-anchor">
+        <aside class="sidebar">
+            <h3>📂 <span data-i18n="categories">Catégories</span></h3>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all" data-i18n="all_posts">📋 Tous les posts</button>
+                <button class="filter-btn" data-filter="my-posts" data-i18n="my_posts">✍️ Mes posts</button>
+                <a href="/create-post" class="filter-btn create-post-link" data-i18n="create_post">➕ Créer un post</a>
+                <button class="filter-btn" data-filter="liked" data-i18n="liked_posts">❤️ Posts aimés</button>
+            </div>
+            <ul class="categories-list" id="categories-list"></ul>
+        </aside>
+
+        <main class="main-content">
+            <h1>📰 <span data-i18n="latest_posts">Derniers posts</span></h1>
+            <div id="posts-container"></div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p data-i18n="footer">© 2026 Let's Talk It Out ! - Échangez, partagez, connectez-vous ☕</p>
+    </footer>
+
+    <script src="/public/translations.js"></script>
+    <script src="/public/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos | Let's Talk It Out !</title>
+    <link rel="stylesheet" href="/public/style.css">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('ltio-theme');
+                document.documentElement.setAttribute('data-theme', t || 'light');
+            } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container" id="logoContainer">
+            <img id="logoImg" src="/public/logo.png" alt="Logo" class="logo-img" style="display: block;">
+            <h1 id="logoTitle" class="logo-title" style="display: none;">☕ Let's Talk It Out !</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/" data-i18n="home">Accueil</a>
+            <a href="/about" data-i18n="about">À propos</a>
+            <a href="/help" data-i18n="help">Aide</a>
+        </div>
+        <div class="auth-buttons">
+            <button id="themeToggle" class="theme-toggle" aria-label="Theme">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+                <span class="icon-cafe">☕</span>
+            </button>
+            <a href="/auth?mode=login" class="btn btn-outline" data-i18n="login">Connexion</a>
+            <a href="/auth?mode=register" class="btn btn-primary" data-i18n="register">Inscription</a>
+        </div>
+    </nav>
+
+    <div class="container" style="display:block;">
+        <main class="main-content">
+            <h1>📖 <span data-i18n="about_title">À propos de Let's Talk It Out !</span></h1>
+
+            <div class="post-card">
+                <h2 data-i18n="about_mission_title">Notre mission</h2>
+                <p data-i18n="about_mission_text">Let's Talk It Out ! est une plateforme d'échange moderne où les passionnés de tous horizons peuvent partager leurs idées, poser des questions et collaborer sur des projets.</p>
+            </div>
+
+            <div class="post-card">
+                <h2 data-i18n="about_values_title">🎯 Nos valeurs</h2>
+                <ul style="margin-left: 2rem; line-height: 2;">
+                    <li data-i18n="about_value1">🔓 Liberté d'expression dans le respect</li>
+                    <li data-i18n="about_value2">🤝 Entraide et bienveillance</li>
+                    <li data-i18n="about_value3">💡 Innovation et partage de connaissances</li>
+                    <li data-i18n="about_value4">🌍 Communauté internationale et diverse</li>
+                </ul>
+            </div>
+
+            <div class="post-card">
+                <h2 data-i18n="about_cats_title">📊 Catégories disponibles</h2>
+                <p data-i18n="about_cats1">👥 12 catégories actives : Tech, Médecine, Éducation, Business, Gaming, Films, Musique, Sports, Voyage, Cuisine, Conseils vie, Projets</p>
+                <p data-i18n="about_cats2">💬 Communauté en pleine croissance</p>
+                <p data-i18n="about_cats3">🚀 Fonctionnalités : likes, filtres, catégories personnalisées, mode sombre</p>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p data-i18n="footer">© 2026 Let's Talk It Out ! - Échangez, partagez, connectez-vous ☕</p>
+    </footer>
+
+    <script src="/public/translations.js"></script>
+    <script src="/public/script.js"></script>
+</body>
+</html>
